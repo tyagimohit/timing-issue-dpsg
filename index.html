@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart AI Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050a14;
+      --surface: #0c1524;
+      --card: #111d30;
+      --border: rgba(99,179,255,0.12);
+      --accent: #3b9eff;
+      --accent2: #00e5c0;
+      --accent3: #ff6b6b;
+      --text: #e8f0fe;
+      --muted: #7a92b4;
+      --heading: #Syne, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(5,10,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover { background: #2283e0 !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 6% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .orb1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -150px; animation-delay: 0s; }
+    .orb2 { width: 500px; height: 500px; background: var(--accent2); bottom: -150px; right: -100px; animation-delay: 4s; }
+    .orb3 { width: 300px; height: 300px; background: #a855f7; top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: 2s; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.05); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59,158,255,0.12);
+      border: 1px solid rgba(59,158,255,0.3);
+      color: var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(1.4); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #1a6fd4);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 40px rgba(59,158,255,0.25);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(59,158,255,0.4); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(59,158,255,0.06); }
+
+    /* stats strip */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 6%; position: relative; z-index: 1; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── COURSES ── */
+    #courses { background: var(--surface); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .course-card:hover { transform: translateY(-6px); border-color: rgba(59,158,255,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .course-card:hover::before { transform: scaleX(1); }
+
+    .course-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .icon-blue  { background: rgba(59,158,255,0.12); }
+    .icon-teal  { background: rgba(0,229,192,0.12); }
+    .icon-purple{ background: rgba(168,85,247,0.12); }
+    .icon-red   { background: rgba(255,107,107,0.12); }
+    .icon-gold  { background: rgba(251,191,36,0.12); }
+    .icon-green { background: rgba(52,211,153,0.12); }
+
+    .course-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+
+    .course-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .course-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    .course-tag {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-beginner { background: rgba(52,211,153,0.12); color: #34d399; }
+    .tag-intermediate { background: rgba(251,191,36,0.12); color: #fbbf24; }
+    .tag-advanced { background: rgba(255,107,107,0.12); color: var(--accent3); }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .price small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .enroll-btn {
+      background: rgba(59,158,255,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(59,158,255,0.25);
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .enroll-btn:hover { background: var(--accent); color: #fff; }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .why-features { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .feature-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      padding: 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .feature-item:hover { border-color: rgba(59,158,255,0.3); }
+
+    .feature-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      border-radius: 10px;
+      background: rgba(59,158,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .feature-item h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item p { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+
+    .why-visual {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .big-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .big-label { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .mini-stat {
+      background: rgba(59,158,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .mini-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .mini-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--surface); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .testimonial-card:hover { transform: translateY(-4px); }
+
+    .quote-mark {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: -0.5rem;
+    }
+
+    .testimonial-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .reviewer-info h5 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .reviewer-info span { font-size: 0.78rem; color: var(--muted); }
+
+    .stars { color: #fbbf24; font-size: 0.85rem; margin-bottom: 0.2rem; }
+
+    /* ── SCHEDULE ── */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .schedule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .schedule-card:hover { border-color: var(--accent2); }
+
+    .batch-day {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 0.3rem;
+    }
+
+    .batch-course { color: #fff; font-weight: 500; margin-bottom: 0.3rem; font-size: 0.92rem; }
+    .batch-time { font-size: 0.82rem; color: var(--muted); }
+    .batch-seats {
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--accent3);
+      font-weight: 600;
+    }
+
+    /* ── INSTRUCTOR ── */
+    #instructor { background: var(--surface); }
+
+    .instructor-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .instructor-photo {
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .instructor-photo::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      opacity: 0.4;
+    }
+
+    .instructor-info h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .instructor-title { color: var(--accent); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 1.2rem; }
+
+    .instructor-info p { color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-chip {
+      background: rgba(59,158,255,0.1);
+      border: 1px solid rgba(59,158,255,0.2);
+      color: var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 6rem 6%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(59,158,255,0.08), rgba(0,229,192,0.06));
+      border: 1px solid rgba(59,158,255,0.2);
+      border-radius: 24px;
+      padding: 4rem 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .cta-box p { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; line-height: 1.6; }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25d366;
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      margin-right: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(37,211,102,0.3);
+    }
+
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(37,211,102,0.5); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .instructor-layout { grid-template-columns: 1fr; text-align: center; }
+      .instructor-photo { margin: 0 auto; }
+      .skills-list { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🤖</div>
+    AI Mastery<span>Hub</span>
+  </a>
+  <ul>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#instructor">Instructor</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><div class="badge-dot"></div> Now Enrolling – 2025 Batches Open</div>
+    <h1>Master <em>Artificial Intelligence</em> from Scratch to Expert</h1>
+    <p>Industry-focused AI coaching classes for beginners, professionals, and entrepreneurs. Learn ChatGPT, Machine Learning, and AI tools that are reshaping the world.</p>
+    <div class="hero-buttons">
+      <a href="#courses" class="btn-primary">Explore Courses →</a>
+      <a href="#contact" class="btn-secondary">Free Demo Class</a>
+    </div>
+    <div class="stats-strip">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Students Trained</span></div>
+      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">AI Courses</span></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Avg Rating</span></div>
+      <div class="stat"><span class="stat-num">95%</span><span class="stat-label">Completion Rate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-header reveal">
+    <div class="section-label">📚 Curriculum</div>
+    <h2 class="section-title">Our AI Courses</h2>
+    <p class="section-sub">Structured learning paths from zero to professional — practical, hands-on, and industry-relevant.</p>
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card reveal">
+      <div class="course-icon icon-blue">🤖</div>
+      <div class="course-tag tag-beginner">Beginner</div>
+      <h3>AI for Everyone</h3>
+      <p>Understand how AI works, explore ChatGPT, and learn to use AI tools in your daily personal and professional life — no coding needed.</p>
+      <div class="course-meta">
+        <span>⏱ 4 Weeks</span>
+        <span>📅 Weekend Batches</span>
+        <span>🌐 Online + Offline</span>
+      </div>
+      <div class="price-row">
+        <div class="price">₹2,999 <small>/ course</small></div>
+        <a href="#contact" class="enroll-btn">Enroll →</a>
+      </div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-icon icon-teal">🧠</div>
+      <div class="course-tag tag-intermediate">Intermediate</div>
+      <h3>Machine Learning Bootcamp</h3>
+      <p>Hands-on ML with Python — linear regression, classification, clustering, and real-world projects using scikit-learn and pandas.</p>
+      <div class="course-meta">
+        <span>⏱ 8 Weeks</span>
+        <span>📅 Weekday Batches</span>
+        <span>🖥 Online Live</span>
+      </div>
+      <div class="price-row">
+        <div class="price">₹6,999 <small>/ course</small></div>
+        <a href="#contact" class="enroll-btn">Enroll →</a>
+      </div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-icon icon-purple">✨</div>
+      <div class="course-tag tag-intermediate">Intermediate</div>
+      <h3>Generative AI & Prompt Engineering</h3>
+      <p>Master ChatGPT, Claude, Midjourney & Stable Diffusion. Learn advanced prompt crafting for business, content creation, and automation.</p>
+      <div class="course-meta">
+        <span>⏱ 6 Weeks</span>
+        <span>📅 Weekend Batches</span>
+        <span>🌐 Online</span>
+      </div>
+      <div class="price-row">
+        <div class="price">₹4,999 <small>/ course</small></div>
+        <a href="#contact" class="enroll-btn">Enroll →</a>
+      </div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-icon icon-red">🔥</div>
+      <div class="course-tag tag-advanced">Advanced</div>
+      <h3>Deep Learning with PyTorch</h3>
+      <p>Neural networks, CNNs, RNNs, Transformers — build and deploy state-of-the-art deep learning models from scratch.</p>
+      <div class="course-meta">
+        <span>⏱ 10 Weeks</span>
+        <span>📅 Weekday Batches</span>
+        <span>🖥 Online Live</span>
+      </div>
+      <div class="price-row">
+        <div class="price">₹9,999 <small>/ course</small></div>
+        <a href="#contact" class="enroll-btn">Enroll →</a>
+      </div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-icon icon-gold">🏢</div>
+      <div class="course-tag tag-intermediate">Business</div>
+      <h3>AI for Business Owners</h3>
+      <p>Automate workflows, cut costs, and make data-driven decisions. Learn to integrate AI tools into your business operations without coding.</p>
+      <div class="course-meta">
+        <span>⏱ 5 Weeks</span>
+        <span>📅 Weekend Batches</span>
+        <span>🌐 Online + Offline</span>
+      </div>
+      <div class="price-row">
+        <div class="price">₹5,499 <small>/ course</small></div>
+        <a href="#contact" class="enroll-btn">Enroll →</a>
+      </div>
+    </div>
+
+    <div class="course-card reveal">
+      <div class="course-icon icon-green">🚀</div>
+      <div class="course-tag tag-advanced">Advanced</div>
+      <h3>AI Full Stack Developer</h3>
+      <p>Build production-ready AI-powered apps with Spring Boot, Python, LangChain, and deploy with Docker. Full project-based curriculum.</p>
+      <div class="course-meta">
+        <span>⏱ 14 Weeks</span>
+        <span>📅 Weekday Batches</span>
+        <span>🖥 Online Live</span>
+      </div>
+      <div class="price-row">
+        <div class="price">₹14,999 <small>/ course</small></div>
+        <a href="#contact" class="enroll-btn">Enroll →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us">
+  <div class="why-grid">
+    <div>
+      <div class="section-label reveal">⚡ Why Choose Us</div>
+      <h2 class="section-title reveal">Learning That Actually Gets You Results</h2>
+      <div class="why-features">
+        <div class="feature-item reveal">
+          <div class="feature-icon">🎯</div>
+          <div>
+            <h4>Project-Based Learning</h4>
+            <p>Every course includes real-world projects you can add to your portfolio and show employers.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">👨‍🏫</div>
+          <div>
+            <h4>1-on-1 Doubt Sessions</h4>
+            <p>Weekly live sessions where you get personalized attention and have all your questions answered.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">📜</div>
+          <div>
+            <h4>Industry Certificate</h4>
+            <p>Earn a verified certificate upon completion — recognized by companies and freelance clients.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">♾️</div>
+          <div>
+            <h4>Lifetime Access to Recordings</h4>
+            <p>Miss a class? No worries. All sessions are recorded and available to you forever.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">💼</div>
+          <div>
+            <h4>Placement & Freelance Support</h4>
+            <p>We help you land jobs and freelance projects through our network and resume guidance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="big-number">500+</div>
+      <div class="big-label">Students Transformed</div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-stat-num">4.9★</div><div class="mini-stat-label">Average Rating</div></div>
+        <div class="mini-stat"><div class="mini-stat-num">95%</div><div class="mini-stat-label">Completion Rate</div></div>
+        <div class="mini-stat"><div class="mini-stat-num">12+</div><div class="mini-stat-label">Courses Available</div></div>
+        <div class="mini-stat"><div class="mini-stat-num">3 yrs</div><div class="mini-stat-label">Teaching Experience</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" style="background: var(--surface);">
+  <div class="section-header reveal">
+    <div class="section-label">🗓 Upcoming Batches</div>
+    <h2 class="section-title">Batch Schedule</h2>
+    <p class="section-sub">Flexible timings to fit your lifestyle. New batches start every month.</p>
+  </div>
+  <div class="schedule-grid">
+    <div class="schedule-card reveal">
+      <div class="batch-day">Mon / Wed / Fri</div>
+      <div class="batch-course">AI for Everyone</div>
+      <div class="batch-time">⏰ 7:00 PM – 8:30 PM IST</div>
+      <div class="batch-seats">🔴 Only 5 seats left!</div>
+    </div>
+    <div class="schedule-card reveal">
+      <div class="batch-day">Sat / Sun</div>
+      <div class="batch-course">Machine Learning Bootcamp</div>
+      <div class="batch-time">⏰ 10:00 AM – 1:00 PM IST</div>
+      <div class="batch-seats">🟡 8 seats remaining</div>
+    </div>
+    <div class="schedule-card reveal">
+      <div class="batch-day">Tue / Thu</div>
+      <div class="batch-course">Generative AI & Prompt Engineering</div>
+      <div class="batch-time">⏰ 8:00 PM – 9:30 PM IST</div>
+      <div class="batch-seats">🟢 15 seats available</div>
+    </div>
+    <div class="schedule-card reveal">
+      <div class="batch-day">Sat / Sun</div>
+      <div class="batch-course">AI Full Stack Developer</div>
+      <div class="batch-time">⏰ 2:00 PM – 5:00 PM IST</div>
+      <div class="batch-seats">🔴 3 seats left!</div>
+    </div>
+    <div class="schedule-card reveal">
+      <div class="batch-day">Mon–Fri</div>
+      <div class="batch-course">Deep Learning with PyTorch</div>
+      <div class="batch-time">⏰ 6:00 PM – 7:30 PM IST</div>
+      <div class="batch-seats">🟡 6 seats remaining</div>
+    </div>
+    <div class="schedule-card reveal">
+      <div class="batch-day">Sat / Sun</div>
+      <div class="batch-course">AI for Business Owners</div>
+      <div class="batch-time">⏰ 11:00 AM – 1:00 PM IST</div>
+      <div class="batch-seats">🟢 12 seats available</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-label">💬 Student Reviews</div>
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-sub">Real results from real students who transformed their careers with AI.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p>I had zero coding background but the AI for Everyone course was incredibly easy to follow. Now I use AI tools daily at my office and my productivity has doubled!</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: linear-gradient(135deg, #3b9eff, #1a6fd4);">P</div>
+        <div class="reviewer-info">
+          <div class="stars">★★★★★</div>
+          <h5>Priya Sharma</h5>
+          <span>HR Manager, Bangalore</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p>The ML Bootcamp was exactly what I needed. The instructor explains complex concepts in simple language with real examples. Got a data analyst role within 2 months!</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: linear-gradient(135deg, #00e5c0, #059669);">R</div>
+        <div class="reviewer-info">
+          <div class="stars">★★★★★</div>
+          <h5>Rahul Verma</h5>
+          <span>Data Analyst, Ghazaiabd</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p>I run a small business and the AI for Business course saved me lakhs! I automated my customer support, social media, and invoicing using AI tools taught here.</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: linear-gradient(135deg, #a855f7, #7c3aed);">A</div>
+        <div class="reviewer-info">
+          <div class="stars">★★★★★</div>
+          <h5>Anjali Patel</h5>
+          <span>Business Owner, Noida</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p>Best investment of my career. The AI Full Stack course helped me build my own SaaS product. The Spring Boot + AI integration module was pure gold!</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: linear-gradient(135deg, #ff6b6b, #dc2626);">M</div>
+        <div class="reviewer-info">
+          <div class="stars">★★★★★</div>
+          <h5>Mohit Kumar</h5>
+          <span>Full Stack Developer, Delhi</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p>The Generative AI & Prompt Engineering course is fantastic! I now do freelancing on Upwork using AI tools and earn ₹80k/month from home.</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: linear-gradient(135deg, #fbbf24, #d97706);">S</div>
+        <div class="reviewer-info">
+          <div class="stars">★★★★★</div>
+          <h5>Sneha Joshi</h5>
+          <span>Freelancer, Delhi</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <p>Lifetime access to recordings is a game changer. I revisit lectures regularly and the community WhatsApp group is super helpful. Highly recommended!</p>
+      <div class="reviewer">
+        <div class="avatar" style="background: linear-gradient(135deg, #34d399, #059669);">K</div>
+        <div class="reviewer-info">
+          <div class="stars">★★★★★</div>
+          <h5>Karan Singh</h5>
+          <span>Software Engineer, Noida</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section id="instructor">
+  <div class="instructor-layout">
+    <div class="instructor-photo reveal">👨‍💻</div>
+    <div class="instructor-info">
+      <div class="section-label reveal">👨‍🏫 Your Instructor</div>
+      <h2 class="reveal">Mohit Tyagi</h2>
+      <div class="instructor-title reveal">AI Engineer · Educator</div>
+      <p class="reveal">
+        With 5+ years of hands-on experience building AI-powered applications using Java, Spring Boot, Python, and cutting-edge LLMs, I've helped 100+ students break into the AI field. I've worked on real projects integrating Gmail API, WhatsApp, Gemini, and Claude — and I bring all of that real-world knowledge into every class.
+      </p>
+      <p class="reveal">
+        My teaching philosophy: <strong style="color:#fff;">learn by building.</strong> Every concept is backed by a working project you can ship.
+      </p>
+      <div class="skills-list reveal">
+        <span class="skill-chip">Java / Spring Boot</span>
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">Machine Learning</span>
+        <span class="skill-chip">LLMs & Generative AI</span>
+        <span class="skill-chip">ChatGPT / Claude / Gemini</span>
+        <span class="skill-chip">LangChain</span>
+        <span class="skill-chip">Deep Learning</span>
+        <span class="skill-chip">API Integration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="cta-box reveal">
+    <div class="section-label">🚀 Get Started</div>
+    <h2>Ready to Start Your AI Journey?</h2>
+    <p>Book a free 30-minute demo class and see the teaching style before you commit. No pressure, just learning.</p>
+    <a href="https://wa.me/919873816478?text=Hi!%20I%20want%20to%20book%20a%20free%20demo%20class%20for%20AI%20coaching." class="whatsapp-btn" target="_blank">
+      💬 WhatsApp Us for Free Demo
+    </a>
+    <a href="mailto:your@email.com" class="btn-secondary" style="display:inline-flex; align-items:center; gap:0.5rem;">
+      📧 Email Us
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-size:1rem;">🤖 AI Mastery<span style="color:var(--accent)">Hub</span></div>
+  <div class="footer-links">
+    <a href="#courses">Courses</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#instructor">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="color:var(--muted); font-size:0.8rem;">© 2025 AI MasteryHub. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  });
+</script>
+</body>
+</html>
